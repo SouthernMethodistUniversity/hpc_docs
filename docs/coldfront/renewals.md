@@ -6,6 +6,11 @@ Up-to-date and accurate information is crucial to our success.
 
 ## Project Reviews
 
+```{admonition} Important
+:class: info
+If you would like to stop receiving renewal notifications for projects you are not using anymore, you can [archive your project](archive_project.md).
+```
+
 Projects are required to be reviewed yearly. We ask that you verify and update metadata associated with your project including:
 
 - Description of the Project
