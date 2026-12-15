@@ -454,7 +454,15 @@
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-changing">What is changing</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#impacts">Impacts</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-the-update">Before the update</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-the-update">Before the update</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#software-and-module-changes">Software and module changes</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#new-optional-cuda-13-stack">New: optional CUDA 13 stack</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#newer-versions-and-what-is-not-included">Newer versions and what is not included</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-do-after-the-update">What to do after the update</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#questions-or-concerns">Questions or Concerns</a></li>
 </ul>
             </nav>
@@ -479,6 +487,7 @@
 <li><p>Driver and firmware updates for critical components like network adapters and switches.</p></li>
 <li><p>Slurm will be updated to a more recent version.</p></li>
 </ul>
+<p><a class="reference internal" href="#software-and-module-changes"><span class="xref myst">More details about software and module changes</span></a></p>
 </section>
 <section id="impacts">
 <h2>Impacts<a class="headerlink" href="#impacts" title="Link to this heading">#</a></h2>
@@ -493,6 +502,121 @@
 <h2>Before the update<a class="headerlink" href="#before-the-update" title="Link to this heading">#</a></h2>
 <p>In order to facilitate the update and minimize downtime, we will be removing at least one node from the SuperPOD. This node will be used to test the updates and prepare procedures for updating the remaining nodes.</p>
 <p>We are actively working with a Nvidia support team to make this update go as efficiently as possible.</p>
+<section id="software-and-module-changes">
+<h3>Software and module changes<a class="headerlink" href="#software-and-module-changes" title="Link to this heading">#</a></h3>
+<p>The following software changes are planned. The actual versions installed may differ slightly depending on the current release availability and compatibilities.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>If you load this today</p></th>
+<th class="head"><p>Use this instead</p></th>
+<th class="head"><p>What else you may need to do</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">conda</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">miniforge</span></code> (<code class="docutils literal notranslate"><span class="pre">conda</span></code> stays as a shortcut that loads it)</p></td>
+<td><p>Nothing for most users</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">miniforge/24.11.2-1</span></code>, <code class="docutils literal notranslate"><span class="pre">miniforge/26.3.2-3</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">miniforge/26.9.4-1</span></code> or newer</p></td>
+<td><p>Switch the version in your job scripts. Your own environments stay where they are.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gcc/13.2.0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gcc/13.5.0</span></code></p></td>
+<td><p>Nothing, in most cases</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cuda/12.8.0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cuda/12.8.1</span></code></p></td>
+<td><p>Nothing, in most cases</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cuda/12.4.1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cuda/12.8.1</span></code></p></td>
+<td><p>Nothing, in most cases. In some cases, you may need to recompile or make a new environment</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cuda/11.8.0</span></code>, <code class="docutils literal notranslate"><span class="pre">cudnn/8.7.0.84-11.8</span></code>, <code class="docutils literal notranslate"><span class="pre">gcc/11.2.0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cuda/12.8.1</span></code>, <code class="docutils literal notranslate"><span class="pre">cudnn/9</span></code>, <code class="docutils literal notranslate"><span class="pre">gcc/13</span></code></p></td>
+<td><p>Rebuild or update your code before</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cudnn/9.x.x</span></code> (several versions)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cudnn/9</span></code> (one current version)</p></td>
+<td><p>Nothing</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nccl/2.16</span></code> to <code class="docutils literal notranslate"><span class="pre">2.22</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nccl</span></code> (one current version)</p></td>
+<td><p>Nothing for most users</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hpc-x/2.14</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hpc-x</span></code> (from the NVIDIA HPC SDK)</p></td>
+<td><p>Rebuild MPI codes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">amber/22</span></code></p></td>
+<td><p>amber/26</p></td>
+<td><p>Re-run a short test. We will attempt to retain Amber 22, but it may behave differently.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gromacs/2023.1</span></code>, <code class="docutils literal notranslate"><span class="pre">namd/3.0.2</span></code>, <code class="docutils literal notranslate"><span class="pre">lammps/20220623.3</span></code></p></td>
+<td><p>Current releases of each (see “Newer versions and what is not included” below for LAMMPS)</p></td>
+<td><p>Re-run a short test. Tell us if you need an exact old version to reproduce published results. LAMMPS no longer includes the ML-IAP package for now.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">openmpi/4.1.x</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">openmpi/5</span></code></p></td>
+<td><p>Rebuild MPI codes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nvhpc/25.7</span></code></p></td>
+<td><p>Current <code class="docutils literal notranslate"><span class="pre">nvhpc</span></code></p></td>
+<td><p>Rebuild if you compile with it</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">intel/oneapi/2023.2</span></code></p></td>
+<td><p>Latest oneAPI (<code class="docutils literal notranslate"><span class="pre">icx</span></code>, <code class="docutils literal notranslate"><span class="pre">ifx</span></code>, MKL, TBB)</p></td>
+<td><p>The classic <code class="docutils literal notranslate"><span class="pre">icc</span></code> compiler is discontinued; use <code class="docutils literal notranslate"><span class="pre">icx</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">python/3.11.7</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python/3.12</span></code></p></td>
+<td><p>You can use conda, uv, or other environment tools to get your prefered Python version</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span></code>, <code class="docutils literal notranslate"><span class="pre">git-lfs</span></code></p></td>
+<td><p>The system versions (no module needed)</p></td>
+<td><p>Remove the <code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">load</span></code> line (newer versions may be installed as modules in the future)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cmake</span></code>, <code class="docutils literal notranslate"><span class="pre">ninja</span></code>, <code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code>, <code class="docutils literal notranslate"><span class="pre">julia</span></code>, <code class="docutils literal notranslate"><span class="pre">ollama</span></code>, <code class="docutils literal notranslate"><span class="pre">spack</span></code>, <code class="docutils literal notranslate"><span class="pre">deepmd-kit</span></code></p></td>
+<td><p>Current versions, same names</p></td>
+<td><p>Nothing</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="new-optional-cuda-13-stack">
+<h4>New: optional CUDA 13 stack<a class="headerlink" href="#new-optional-cuda-13-stack" title="Link to this heading">#</a></h4>
+<p>If you need the newest CUDA, load <code class="docutils literal notranslate"><span class="pre">cuda13-stack</span></code> [MODULE NAME TO BE CONFIRMED]. It adds CUDA 13 , cuDNN, NCCL, an OpenMPI built for CUDA 13, and CUDA 13 builds of some software packages.</p>
+<ul class="simple">
+<li><p>Do not load the CUDA 13 stack and the CUDA 12 modules in the same job; the stack is meant to replace them.</p></li>
+<li><p>Python users who install PyTorch or similar with conda, pip or uv get their CUDA libraries from the packages, so the module matters only for code you compile yourself.</p></li>
+<li><p>The A100 GPUs are the supported target. Check your framework’s CUDA 13 support before switching.</p></li>
+<li><p>Tell us what breaks.</p></li>
+</ul>
+</section>
+<section id="newer-versions-and-what-is-not-included">
+<h4>Newer versions and what is not included<a class="headerlink" href="#newer-versions-and-what-is-not-included" title="Link to this heading">#</a></h4>
+<p>For a few packages a newer version is installed next to the previously installed version, so you can try it without changing your existing jobs.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">lammps/20260704</span></code> (previous: <code class="docutils literal notranslate"><span class="pre">lammps/20250722.4</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hdf5/2.2</span></code> (previous: <code class="docutils literal notranslate"><span class="pre">hdf5/1.14.6</span></code>). HDF5 2.x changes the API, so rebuild and test your code before moving to it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cmake/4.4.4</span></code> (previous: 3.31 series)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">python/3.13</span></code> and <code class="docutils literal notranslate"><span class="pre">python/3.14</span></code> (previous: <code class="docutils literal notranslate"><span class="pre">python/3.12</span></code>)</p></li>
+</ul>
+<p>LAMMPS will likely be built without the ML-IAP package for now. That package provides Python-coupled machine-learning potentials, for example MACE or Allegro models. The ML-SNAP and ML-PACE potentials are included. If you need ML-IAP, tell us.</p>
+<p>Rebuilding the applications with different versions of compilers and dependencies may result in behavior changes.</p>
+</section>
+</section>
+</section>
+<section id="what-to-do-after-the-update">
+<h2>What to do after the update<a class="headerlink" href="#what-to-do-after-the-update" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Try your normal workflow and tell us what breaks.</p></li>
+<li><p>Recompile anything you built against old modules, for example code compiled with <code class="docutils literal notranslate"><span class="pre">cuda/11.8.0</span></code>, <code class="docutils literal notranslate"><span class="pre">hpc-x/2.14</span></code> or <code class="docutils literal notranslate"><span class="pre">openmpi/4.1</span></code>. Old build paths and library versions will not carry over.</p></li>
+<li><p>Your own conda, venv and uv environments should keep working. If a package reports a missing or incompatible library, recreate the environment with the new <code class="docutils literal notranslate"><span class="pre">miniforge</span></code>.</p></li>
+<li><p>Modules are shown in layers: load a compiler first (<code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">load</span> <span class="pre">gcc/13.5.0</span></code>), then CUDA (for example <code class="docutils literal notranslate"><span class="pre">cuda/12.8.1</span></code>), then an MPI (<code class="docutils literal notranslate"><span class="pre">openmpi/5</span></code>). Software built with those only appears in <code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">avail</span></code> once all three are loaded. If you cannot see a module, find the loads it needs with <code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">spider</span> <span class="pre">&lt;name&gt;</span></code>, and update the <code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">load</span></code> lines in your job scripts.</p></li>
+<li><p>If you need an older version past its retirement date, contact us before [DATE 3] and tell us why.</p></li>
+</ol>
 </section>
 <section id="questions-or-concerns">
 <h2>Questions or Concerns<a class="headerlink" href="#questions-or-concerns" title="Link to this heading">#</a></h2>
@@ -568,7 +692,15 @@
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-changing">What is changing</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#impacts">Impacts</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-the-update">Before the update</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-the-update">Before the update</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#software-and-module-changes">Software and module changes</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#new-optional-cuda-13-stack">New: optional CUDA 13 stack</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#newer-versions-and-what-is-not-included">Newer versions and what is not included</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-do-after-the-update">What to do after the update</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#questions-or-concerns">Questions or Concerns</a></li>
 </ul>
   </nav></div>
