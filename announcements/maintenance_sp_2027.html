@@ -535,7 +535,7 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cuda/11.8.0</span></code>, <code class="docutils literal notranslate"><span class="pre">cudnn/8.7.0.84-11.8</span></code>, <code class="docutils literal notranslate"><span class="pre">gcc/11.2.0</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">cuda/12.8.1</span></code>, <code class="docutils literal notranslate"><span class="pre">cudnn/9</span></code>, <code class="docutils literal notranslate"><span class="pre">gcc/13</span></code></p></td>
-<td><p>Rebuild or update your code before</p></td>
+<td><p>Rebuild or update your code</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cudnn/9.x.x</span></code> (several versions)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">cudnn/9</span></code> (one current version)</p></td>
@@ -584,6 +584,10 @@
 </tbody>
 </table>
 </div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Exact versions and names of packages may be different due to compatibility or availability of newer versions.</p>
+</div>
 <section id="new-optional-cuda-13-stack">
 <h4>New: optional CUDA 13 stack<a class="headerlink" href="#new-optional-cuda-13-stack" title="Link to this heading">#</a></h4>
 <p>If you need the newest CUDA, load <code class="docutils literal notranslate"><span class="pre">cuda13-stack</span></code> [MODULE NAME TO BE CONFIRMED]. It adds CUDA 13 , cuDNN, NCCL, an OpenMPI built for CUDA 13, and CUDA 13 builds of some software packages.</p>
@@ -596,7 +600,7 @@
 </section>
 <section id="newer-versions-and-what-is-not-included">
 <h4>Newer versions and what is not included<a class="headerlink" href="#newer-versions-and-what-is-not-included" title="Link to this heading">#</a></h4>
-<p>For a few packages a newer version is installed next to the previously installed version, so you can try it without changing your existing jobs.</p>
+<p>Where possible, we are attempting to retain the current versions and install a newer version, so you can try it without changing your existing jobs. For example,</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">lammps/20260704</span></code> (previous: <code class="docutils literal notranslate"><span class="pre">lammps/20250722.4</span></code>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">hdf5/2.2</span></code> (previous: <code class="docutils literal notranslate"><span class="pre">hdf5/1.14.6</span></code>). HDF5 2.x changes the API, so rebuild and test your code before moving to it.</p></li>
@@ -615,7 +619,7 @@
 <li><p>Recompile anything you built against old modules, for example code compiled with <code class="docutils literal notranslate"><span class="pre">cuda/11.8.0</span></code>, <code class="docutils literal notranslate"><span class="pre">hpc-x/2.14</span></code> or <code class="docutils literal notranslate"><span class="pre">openmpi/4.1</span></code>. Old build paths and library versions will not carry over.</p></li>
 <li><p>Your own conda, venv and uv environments should keep working. If a package reports a missing or incompatible library, recreate the environment with the new <code class="docutils literal notranslate"><span class="pre">miniforge</span></code>.</p></li>
 <li><p>Modules are shown in layers: load a compiler first (<code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">load</span> <span class="pre">gcc/13.5.0</span></code>), then CUDA (for example <code class="docutils literal notranslate"><span class="pre">cuda/12.8.1</span></code>), then an MPI (<code class="docutils literal notranslate"><span class="pre">openmpi/5</span></code>). Software built with those only appears in <code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">avail</span></code> once all three are loaded. If you cannot see a module, find the loads it needs with <code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">spider</span> <span class="pre">&lt;name&gt;</span></code>, and update the <code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">load</span></code> lines in your job scripts.</p></li>
-<li><p>If you need an older version past its retirement date, contact us before [DATE 3] and tell us why.</p></li>
+<li><p>If you need an older version past its retirement date, contact us and tell us why.</p></li>
 </ol>
 </section>
 <section id="questions-or-concerns">

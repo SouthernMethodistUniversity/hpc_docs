@@ -38,7 +38,7 @@ The following software changes are planned. The actual versions installed may di
 | `gcc/13.2.0` | `gcc/13.5.0` | Nothing, in most cases |
 | `cuda/12.8.0` | `cuda/12.8.1` | Nothing, in most cases |
 | `cuda/12.4.1` | `cuda/12.8.1` | Nothing, in most cases. In some cases, you may need to recompile or make a new environment |
-| `cuda/11.8.0`, `cudnn/8.7.0.84-11.8`, `gcc/11.2.0` | `cuda/12.8.1`, `cudnn/9`, `gcc/13` | Rebuild or update your code before  |
+| `cuda/11.8.0`, `cudnn/8.7.0.84-11.8`, `gcc/11.2.0` | `cuda/12.8.1`, `cudnn/9`, `gcc/13` | Rebuild or update your code  |
 | `cudnn/9.x.x` (several versions) | `cudnn/9` (one current version) | Nothing |
 | `nccl/2.16` to `2.22` | `nccl` (one current version) | Nothing for most users |
 | `hpc-x/2.14` | `hpc-x` (from the NVIDIA HPC SDK) | Rebuild MPI codes |
@@ -50,6 +50,9 @@ The following software changes are planned. The actual versions installed may di
 | `python/3.11.7` | `python/3.12` | You can use conda, uv, or other environment tools to get your prefered Python version |
 | `git`, `git-lfs` | The system versions (no module needed) | Remove the `module load` line (newer versions may be installed as modules in the future) |
 | `cmake`, `ninja`, `ffmpeg`, `julia`, `ollama`, `spack`, `deepmd-kit` | Current versions, same names | Nothing |
+
+:::{note} Exact versions and names of packages may be different due to compatibility or availability of newer versions.
+:::
  
 #### New: optional CUDA 13 stack
  
@@ -62,7 +65,7 @@ If you need the newest CUDA, load `cuda13-stack` \[MODULE NAME TO BE CONFIRMED\]
  
 #### Newer versions and what is not included
  
-For a few packages a newer version is installed next to the previously installed version, so you can try it without changing your existing jobs.
+Where possible, we are attempting to retain the current versions and install a newer version, so you can try it without changing your existing jobs. For example,
  
 - `lammps/20260704` (previous: `lammps/20250722.4`)
 - `hdf5/2.2` (previous: `hdf5/1.14.6`). HDF5 2.x changes the API, so rebuild and test your code before moving to it.
@@ -79,7 +82,7 @@ Rebuilding the applications with different versions of compilers and dependencie
 2. Recompile anything you built against old modules, for example code compiled with `cuda/11.8.0`, `hpc-x/2.14` or `openmpi/4.1`. Old build paths and library versions will not carry over.
 3. Your own conda, venv and uv environments should keep working. If a package reports a missing or incompatible library, recreate the environment with the new `miniforge`.
 4. Modules are shown in layers: load a compiler first (`module load gcc/13.5.0`), then CUDA (for example `cuda/12.8.1`), then an MPI (`openmpi/5`). Software built with those only appears in `module avail` once all three are loaded. If you cannot see a module, find the loads it needs with `module spider <name>`, and update the `module load` lines in your job scripts.
-5. If you need an older version past its retirement date, contact us before \[DATE 3\] and tell us why.
+5. If you need an older version past its retirement date, contact us and tell us why.
 
 ## Questions or Concerns
 
