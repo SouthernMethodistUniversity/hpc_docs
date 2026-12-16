@@ -1,6 +1,6 @@
-# SuperPOD Maintenance, January 4 through January 15
+# SuperPOD Maintenance, January 4 through January 16
 
-The SuperPOD will be taken offline in early January to perform extensive updates. Tentatively, this is planned for January 4 through January 15.
+The SuperPOD will be taken offline in early January to perform extensive updates. This is planned to begin on January 4 and conclude by 5PM January 16.
  
 The updates are necessary to maintain Nvidia support, improve security, and provide researchers with access to the most recent versions of Cuda.
 
